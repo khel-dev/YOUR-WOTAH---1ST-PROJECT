@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Wotah - Water Pump Monitoring</title>
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="landing-container">
+        <!-- Decorative circles -->
+        <div class="circle circle-top-left"></div>
+        <div class="circle circle-bottom-right"></div>
+        
+        <div class="landing-content">
+            <!-- Navigation -->
+            <nav class="top-nav">
+                <button class="nav-link" onclick="goToLogin()">Login</button>
+                <button class="nav-link" onclick="goToSignUp()">Sign up</button>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <svg class="app-logo" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Water drop -->
+                        <path d="M60 25C60 25 40 45 40 65C40 80 50 90 60 90C70 90 80 80 80 65C80 45 60 25 60 25Z" fill="#4fb0e4" stroke="#184f85" stroke-width="2"/>
+                        
+                        <!-- Pump handle -->
+                        <rect x="45" y="35" width="30" height="8" rx="4" fill="#184f85"/>
+                        <rect x="55" y="30" width="10" height="15" rx="2" fill="#184f85"/>
+                        
+                        <!-- Water ripples -->
+                        <ellipse cx="60" cy="95" rx="25" ry="4" fill="#7be99a" opacity="0.6"/>
+                        <ellipse cx="60" cy="98" rx="35" ry="6" fill="#4fb0e4" opacity="0.4"/>
+                        <ellipse cx="60" cy="102" rx="45" ry="8" fill="#184f85" opacity="0.2"/>
+                    </svg>
+                </div>
+
+                <!-- Title -->
+                <h1 class="app-title">Your Wotah</h1>
+
+                <!-- Get Started Button -->
+                <button class="get-started-btn" onclick="showFeatures()">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="landing.js"></script>
+</body>
+</html>

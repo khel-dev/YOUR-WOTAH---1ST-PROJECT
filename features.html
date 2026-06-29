@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Features - Your Wotah</title>
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="features-container">
+        <!-- Header -->
+        <div class="features-header">
+            <h1>Features</h1>
+            
+            <!-- Logo in circle -->
+            <div class="logo-circle">
+                <svg class="app-logo" width="80" height="80" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Water drop -->
+                    <path d="M60 25C60 25 40 45 40 65C40 80 50 90 60 90C70 90 80 80 80 65C80 45 60 25 60 25Z" fill="#4fb0e4" stroke="#184f85" stroke-width="2"/>
+                    
+                    <!-- Pump handle -->
+                    <rect x="45" y="35" width="30" height="8" rx="4" fill="#184f85"/>
+                    <rect x="55" y="30" width="10" height="15" rx="2" fill="#184f85"/>
+                    
+                    <!-- Water ripples -->
+                    <ellipse cx="60" cy="95" rx="25" ry="4" fill="#7be99a" opacity="0.6"/>
+                    <ellipse cx="60" cy="98" rx="35" ry="6" fill="#4fb0e4" opacity="0.4"/>
+                    <ellipse cx="60" cy="102" rx="45" ry="8" fill="#184f85" opacity="0.2"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Features List -->
+        <div class="features-content">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 8C20 8 12 16 12 24C12 30 16 34 20 34C24 34 28 30 28 24C28 16 20 8 20 8Z" fill="#4fb0e4"/>
+                        <path d="M15 20L18 23L25 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3>Water Report</h3>
+                    <p>Report pump issues like leaks or dirty water through a chat-style interface. Upload photos, describe the problem, and get replies from barangay health workers or technicians. Messages are saved for follow-up.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="16" fill="#184f85"/>
+                        <path d="M20 12C20 12 14 16 14 22C14 26 17 28 20 28C23 28 26 26 26 22C26 16 20 12 20 12Z" fill="#4fb0e4"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3>Water Status</h3>
+                    <p>Check if your water pump is marked as Safe or Unsafe, based on the latest technician updates or inspections.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="12" width="24" height="20" rx="2" fill="#184f85"/>
+                        <path d="M12 16H28M12 20H28M12 24H24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 8L20 12L24 8" stroke="#4fb0e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="feature-content">
+                    <h3>Sanitation Tips</h3>
+                    <p>Read simple, helpful tips on hygiene, safe water use, and handwashing to stay healthy.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="features-navigation">
+            <button class="nav-arrow" onclick="goToLanding()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="nav-arrow" onclick="goToLogin()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="landing.js"></script>
+</body>
+</html>

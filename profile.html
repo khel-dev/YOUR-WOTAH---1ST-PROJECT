@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profile - Your Wotah</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateToHome()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Profile</h1>
+        </header>
+
+        <!-- Profile Content -->
+        <main class="profile-content">
+            <div class="profile-card">
+                <div class="profile-info">
+                    <div class="avatar">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-K8pWndPOGJpnGSztG6gUWu9ANir5jJ.png" alt="User Avatar" id="userAvatar">
+                    </div>
+                    <div class="user-details">
+                        <h2 id="userName">Queljayver Bustamante</h2>
+                        <p class="user-role">Water Pump User</p>
+                        <p class="user-email" id="userEmail">queljayver@example.com</p>
+                    </div>
+                </div>
+                <button class="edit-profile-btn">Edit Profile</button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-card">
+                    <h3>Notification Settings</h3>
+                    <div class="notification-settings">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-bell"></i>
+                                <label>App Notifications</label>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked onchange="toggleNotification('app', this)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-bell"></i>
+                                <label>Email Notifications</label>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" onchange="toggleNotification('email', this)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-bell"></i>
+                                <label>SMS Notifications</label>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked onchange="toggleNotification('sms', this)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <button class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Account Settings</span>
+                    </button>
+                    <button class="menu-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Privacy & Security</span>
+                    </button>
+                    <button class="menu-item logout" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

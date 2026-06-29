@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Wotah - Water Pump Monitoring</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-container">
+                        <svg class="water-logo" width="50" height="50" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 5C20 5 10 15 10 25C10 32.5 14.5 37.5 20 37.5C25.5 37.5 30 32.5 30 25C30 15 20 5 20 5Z" fill="#4fb0e4" stroke="#184f85" stroke-width="2"/>
+                            <path d="M20 30C22.7614 30 25 27.7614 25 25C25 22.2386 22.7614 20 20 20C17.2386 20 15 22.2386 15 25C15 27.7614 17.2386 30 20 30Z" fill="#184f85"/>
+                        </svg>
+                    </div>
+                    <div class="title-section">
+                        <h1>Your Wotah</h1>
+                        <p>Stay updated about your water pump.</p>
+                    </div>
+                </div>
+                <button class="home-btn" onclick="navigateToHome()">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Water Pump Status Card -->
+            <div class="status-card">
+                <div class="card-content">
+                    <div class="pump-image">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-NcPZ8YJuwHXSU0PDLIGhzfviZ5uIL7.png" alt="Water pump">
+                    </div>
+                    <div class="pump-info">
+                        <h2>Kangleon St. Pump</h2>
+                        <p class="last-checked">Last checked: Today, 11:00 AM</p>
+                        <p class="checked-by">By: Brgy. Health Worker - Roselle L.</p>
+                        <button class="safe-btn" onclick="showWaterInfo()">
+                            <i class="fas fa-check"></i>
+                            <span>Safe to Use</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn report-btn" onclick="openReportModal()">
+                    <div class="btn-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="btn-content">
+                        <h2>Report Issue</h2>
+                        <p>Report pump issues such as dirty water, no supply, or broken parts directly to your baranggay health worker.</p>
+                    </div>
+                </button>
+
+                <button class="action-btn alert-btn" onclick="openAlertModal()">
+                    <div class="btn-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="btn-content">
+                        <h2>Water Alert</h2>
+                        <p>Receive notifications about water quality issues and water pump maintenance</p>
+                    </div>
+                </button>
+
+                <button class="action-btn chat-btn" onclick="openChatModal()">
+                    <div class="btn-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="btn-content">
+                        <h2>Chat with BHW</h2>
+                        <p>Report issues, ask questions, and stay informed</p>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <footer class="bottom-nav">
+            <button class="nav-btn active" onclick="navigateToHome()">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" onclick="navigateToGuidelines()">
+                <i class="fas fa-book-open"></i>
+                <span>Guidelines</span>
+            </button>
+            <button class="nav-btn" onclick="navigateToReports()">
+                <i class="fas fa-file-text"></i>
+                <span>Reports</span>
+            </button>
+            <button class="nav-btn" onclick="navigateToProfile()">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Report Issue Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report Water Pump Issue</h2>
+                <button class="close-btn" onclick="closeModal('reportModal')">&times;</button>
+            </div>
+            <form id="reportForm" onsubmit="submitReport(event)">
+                <div class="form-group">
+                    <label for="issueType">Issue Type</label>
+                    <select id="issueType" required>
+                        <option value="" disabled selected>Select issue type</option>
+                        <option value="dirty-water">Dirty Water</option>
+                        <option value="no-supply">No Water Supply</option>
+                        <option value="broken-parts">Broken Parts</option>
+                        <option value="leakage">Water Leakage</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Please describe the issue in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Add Photo</label>
+                    <div class="photo-upload">
+                        <i class="fas fa-camera"></i>
+                        <p>Take a photo or upload from gallery</p>
+                        <button type="button" class="upload-btn">
+                            <i class="fas fa-upload"></i>
+                            Upload Photo
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" onclick="closeModal('reportModal')">Cancel</button>
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Water Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Water Alert Settings</h2>
+                <button class="close-btn" onclick="closeModal('alertModal')">&times;</button>
+            </div>
+            <div class="alert-content">
+                <h3>Notification Preferences</h3>
+                <div class="notification-settings">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-exclamation-triangle" style="color: #d01111;"></i>
+                            <label>Water Quality Alerts</label>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-tools" style="color: #184f85;"></i>
+                            <label>Maintenance Updates</label>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-tint" style="color: #4fb0e4;"></i>
+                            <label>Supply Interruptions</label>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-calendar" style="color: #184f85;"></i>
+                            <label>Scheduled Tests</label>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <h3>Recent Alerts</h3>
+                <div class="recent-alerts">
+                    <div class="alert-item urgent">
+                        <p class="alert-title">Urgent: Water Quality Warning</p>
+                        <p class="alert-time">Today, 8:30 AM - Roselle L. (BHW)</p>
+                        <p class="alert-desc">Due to recent flooding, please boil water from Mabini St. pump before drinking until further notice.</p>
+                    </div>
+                    <div class="alert-item maintenance">
+                        <p class="alert-title">Scheduled Maintenance</p>
+                        <p class="alert-time">Today, 7:15 AM - Roselle L. (BHW)</p>
+                        <p class="alert-desc">Kangleon St. pump will undergo maintenance tomorrow from 9:00 AM to 12:00 PM. Please store water in advance.</p>
+                    </div>
+                    <div class="alert-item success">
+                        <p class="alert-title">Water Quality Test Passed</p>
+                        <p class="alert-time">Yesterday, 4:45 PM - Roselle L. (BHW)</p>
+                        <p class="alert-desc">All community pumps have passed the monthly water quality test. Safe for drinking and cooking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="cancel-btn" onclick="closeModal('alertModal')">Cancel</button>
+                <button type="button" class="submit-btn" onclick="saveAlertSettings()">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <h2>Chat with Barangay Health Worker</h2>
+                <button class="close-btn" onclick="closeModal('chatModal')">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bhw-message">
+                    <div class="message-content">
+                        <p>Hello! I'm Roselle, your Barangay Health Worker. How can I help you today?</p>
+                        <span class="message-time">11:00 AM</span>
+                    </div>
+                </div>
+            </div>
+            <form class="chat-input-form" onsubmit="sendMessage(event)">
+                <button type="button" class="attachment-btn">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input type="text" id="chatInput" placeholder="Type your message..." required>
+                <button type="submit" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

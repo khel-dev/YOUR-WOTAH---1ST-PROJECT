@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Water Pump Reports - Your Wotah</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateToHome()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Water Pump Reports</h1>
+        </header>
+
+        <!-- Reports Content -->
+        <main class="reports-content">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showReportsTab('my-reports')">My Reports</button>
+                <button class="tab-btn" onclick="showReportsTab('community')">Community</button>
+            </div>
+
+            <div id="my-reports" class="tab-content active">
+                <div id="my-reports-container" class="reports-container">
+                    <!-- My reports will be loaded here -->
+                </div>
+                <div id="no-reports-message" class="no-reports hidden">
+                    <p>You haven't submitted any reports yet.</p>
+                    <button class="report-now-btn" onclick="navigateToHome()">Report an Issue</button>
+                </div>
+            </div>
+
+            <div id="community" class="tab-content">
+                <div id="community-reports-container" class="reports-container">
+                    <!-- Community reports will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <footer class="bottom-nav">
+            <button class="nav-btn" onclick="navigateToHome()">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" onclick="navigateToGuidelines()">
+                <i class="fas fa-book-open"></i>
+                <span>Guidelines</span>
+            </button>
+            <button class="nav-btn active" onclick="navigateToReports()">
+                <i class="fas fa-file-text"></i>
+                <span>Reports</span>
+            </button>
+            <button class="nav-btn" onclick="navigateToProfile()">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Report Details Modal -->
+    <div id="reportDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="report-detail-title">Report Details</h2>
+                <button class="close-btn" onclick="closeModal('reportDetailsModal')">&times;</button>
+            </div>
+            <div class="report-details-content">
+                <div class="report-status-banner" id="report-status-banner">
+                    <span id="report-status-text">Pending</span>
+                </div>
+                <div class="report-info">
+                    <p class="report-date-location" id="report-date-location">May 22, 2025 • Kangleon St. Pump</p>
+                    <p class="report-description" id="report-description">Loading report details...</p>
+                </div>
+                <div class="report-updates">
+                    <h3>Updates</h3>
+                    <div class="update-timeline" id="update-timeline">
+                        <!-- Updates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="cancel-btn" onclick="closeModal('reportDetailsModal')">Close</button>
+                <button type="button" class="submit-btn" onclick="followUpReport()">Follow Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Water Safety Guidelines - Your Wotah</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateToHome()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Water Safety Guidelines</h1>
+        </header>
+
+        <!-- Guidelines Content -->
+        <main class="guidelines-content">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('sanitation')">Sanitation</button>
+                <button class="tab-btn" onclick="showTab('storage')">Storage</button>
+                <button class="tab-btn" onclick="showTab('treatment')">Treatment</button>
+            </div>
+
+            <div id="sanitation" class="tab-content active">
+                <div class="guidelines-card">
+                    <h2>Water Sanitation Guidelines</h2>
+                    <div class="guideline-item">
+                        <h3>Keep the Pump Area Clean</h3>
+                        <p>Maintain a clean area around the water pump. Remove garbage, animal waste, and standing water that can contaminate the water source.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Proper Hand Washing</h3>
+                        <p>Always wash your hands with soap before handling water containers or operating the pump to prevent contamination.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Clean Water Containers</h3>
+                        <p>Regularly clean water containers with soap and water. Rinse thoroughly before filling with fresh water.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Avoid Cross-Contamination</h3>
+                        <p>Do not use the same containers for storing water and other substances. Dedicate containers solely for clean water.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Report Contamination</h3>
+                        <p>If you notice unusual color, smell, or taste in the water, report it immediately to your Barangay Health Worker.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="storage" class="tab-content">
+                <div class="guidelines-card">
+                    <h2>Water Storage Best Practices</h2>
+                    <div class="guideline-item">
+                        <h3>Use Clean Containers</h3>
+                        <p>Store water in clean, covered containers made of food-grade plastic or stainless steel. Avoid containers that previously held chemicals.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Keep Containers Covered</h3>
+                        <p>Always keep water containers covered to prevent contamination from dust, insects, and other contaminants.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Elevated Storage</h3>
+                        <p>Store water containers off the ground on a clean surface to prevent contamination from the floor.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Regular Rotation</h3>
+                        <p>Use the oldest stored water first and refill containers regularly to maintain freshness.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Avoid Dipping</h3>
+                        <p>Use a clean ladle or cup with a handle to take water from storage containers. Never dip potentially dirty hands or cups into the stored water.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="treatment" class="tab-content">
+                <div class="guidelines-card">
+                    <h2>Water Treatment Methods</h2>
+                    <div class="guideline-item">
+                        <h3>Boiling</h3>
+                        <p>Bring water to a rolling boil for at least 1 minute (3 minutes at higher elevations) to kill harmful organisms. Let it cool before use.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Chlorination</h3>
+                        <p>Add 2 drops of household bleach (5.25% sodium hypochlorite) per liter of water. Wait 30 minutes before use. Do not use scented or color-safe bleach.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Filtration</h3>
+                        <p>Use a clean cloth to filter out large particles, then use a ceramic or commercial water filter to remove smaller contaminants.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>Solar Disinfection</h3>
+                        <p>Fill clear plastic bottles with water and expose to direct sunlight for at least 6 hours (or 2 days if cloudy) to kill pathogens.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <h3>When to Treat Water</h3>
+                        <p>Always treat water during emergencies, when the pump is under maintenance, or when advised by health officials.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="guidelines.js"></script>
+</body>
+</html>
